@@ -1,0 +1,9 @@
+# HealthBook User Portal — allow public auth pages; discourage indexing of authenticated areas.
+User-agent: *
+Allow: /login
+Allow: /register
+Allow: /
+
+Disallow: /patient/
+Disallow: /doctor/
+Disallow: /dashboard
