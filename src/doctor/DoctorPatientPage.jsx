@@ -693,13 +693,13 @@ export default function DoctorPatientPage() {
 
         {tab === "records" ? (
         <div className="rounded-3xl border border-slate-200 bg-white shadow-xl overflow-hidden">
-          <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/50">
+          <div className="px-6 py-4 border-b border-slate-100 flex flex-wrap items-center justify-between gap-4 bg-slate-50/50">
             <div className="inline-flex rounded-2xl border border-slate-200 bg-white p-1.5 shadow-sm">
               <button
                 type="button"
                 onClick={() => setMode("mine")}
                 className={[
-                  "rounded-xl px-6 py-2.5 text-xs font-bold tracking-wide uppercase transition-all",
+                  "rounded-xl px-5 py-2.5 text-xs font-bold tracking-wide uppercase transition-all",
                   mode === "mine" ? "bg-indigo-600 text-white shadow-lg shadow-indigo-100" : "text-slate-500 hover:text-slate-700",
                 ].join(" ")}
               >
@@ -709,7 +709,7 @@ export default function DoctorPatientPage() {
                 type="button"
                 onClick={() => setMode("full")}
                 className={[
-                  "rounded-xl px-6 py-2.5 text-xs font-bold tracking-wide uppercase transition-all",
+                  "rounded-xl px-5 py-2.5 text-xs font-bold tracking-wide uppercase transition-all",
                   mode === "full" ? "bg-indigo-600 text-white shadow-lg shadow-indigo-100" : "text-slate-500 hover:text-slate-700",
                 ].join(" ")}
               >
@@ -717,7 +717,7 @@ export default function DoctorPatientPage() {
               </button>
             </div>
             
-            <Button onClick={() => setShowAddModal(true)} className="px-6 rounded-2xl shadow-lg shadow-indigo-100">
+            <Button fullWidth={false} onClick={() => setShowAddModal(true)} className="px-6 rounded-2xl shadow-lg shadow-indigo-100">
                + Create Record
             </Button>
           </div>

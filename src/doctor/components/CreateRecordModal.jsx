@@ -421,236 +421,247 @@ export function CreateRecordModal({ patientId, onClose, onSuccess }) {
               </button>
             </div>
 
-            <div className="space-y-3">
+            <div className="space-y-4">
               {medicines.map((m, i) => (
                 <div
                   key={i}
-                  className="group relative grid grid-cols-1 gap-3 overflow-visible rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition-all hover:bg-slate-50/50 md:grid-cols-6"
+                  className="group relative rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition-all hover:bg-slate-50/50"
                 >
-                  <TextInput
-                    label="Medicine Name"
-                    value={m.name}
-                    onChange={(e) => updateMedicine(i, "name", e.target.value)}
-                    placeholder="Paracetamol"
-                  />
-                  <div className="space-y-1.5">
-                    <label className="block text-left text-[11px] font-bold text-slate-500 uppercase">Form</label>
-                    <select
-                      value={m.dosageForm || ""}
-                      onChange={(e) => updateMedicine(i, "dosageForm", e.target.value)}
-                      className="w-full rounded-xl border border-slate-200 bg-white p-2 text-sm outline-none focus:border-indigo-400 focus:ring-4 focus:ring-indigo-100"
+                  {medicines.length > 1 && (
+                    <button
+                      type="button"
+                      onClick={() => removeMedicine(i)}
+                      className="absolute top-3 right-3 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-rose-50 text-rose-600 hover:bg-rose-100 transition-colors"
+                      title="Remove Medicine"
                     >
-                      <option value="">—</option>
-                      <option value="tablet">Tablet</option>
-                      <option value="capsule">Capsule</option>
-                      <option value="syrup">Syrup</option>
-                      <option value="drops">Drops</option>
-                      <option value="inhaler">Inhaler</option>
-                      <option value="injection">Injection</option>
-                      <option value="cream">Cream/Ointment</option>
-                    </select>
-                  </div>
-                  <TextInput
-                    label="Dosage"
-                    value={m.dosage}
-                    onChange={(e) => updateMedicine(i, "dosage", e.target.value)}
-                    placeholder="500mg"
-                  />
-                  <SuggestionCombo
-                    label="Frequency"
-                    labelVariant="compact"
-                    value={m.frequency}
-                    suggestions={FREQUENCY_SUGGESTIONS}
-                    onChange={(e) => updateMedicine(i, "frequency", e.target.value)}
-                    placeholder="Pick or type…"
-                  />
-                  <SuggestionCombo
-                    label="Strength"
-                    labelVariant="compact"
-                    value={m.strength || ""}
-                    suggestions={COMMON_STRENGTH_SUGGESTIONS}
-                    onChange={(e) => updateMedicine(i, "strength", e.target.value)}
-                    placeholder="e.g. 500 mg / 5 mg/ml"
-                  />
+                      <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
+                      </svg>
+                    </button>
+                  )}
 
-                  <div className="md:col-span-2">
-                    <TextInput
-                      label="Timing"
-                      value={m.timing}
-                      onChange={(e) => updateMedicine(i, "timing", e.target.value)}
-                      placeholder="morning, night"
-                    />
-                    <div className="mt-2 flex flex-wrap gap-2">
-                      {["morning", "afternoon", "night"].map((chip) => {
-                        const parts = String(m.timing || "")
-                          .split(",")
-                          .map((s) => s.trim())
-                          .filter(Boolean);
-                        const active = parts.includes(chip);
-                        return (
-                          <button
-                            key={chip}
-                            type="button"
-                            className={`rounded-full px-3 py-1 text-[11px] font-bold border transition-all ${
-                              active
-                                ? "bg-indigo-600 border-indigo-600 text-white"
-                                : "bg-white border-slate-200 text-slate-700 hover:border-indigo-300"
-                            }`}
-                            onClick={() => {
-                              const current = String(m.timing || "")
-                                .split(",")
-                                .map((s) => s.trim())
-                                .filter(Boolean);
-                              const set = new Set(current);
-                              if (set.has(chip)) set.delete(chip);
-                              else set.add(chip);
-                              updateMedicine(i, "timing", Array.from(set).join(", "));
-                            }}
-                          >
-                            {chip}
-                          </button>
-                        );
-                      })}
+                  <div className="space-y-4 pt-2">
+                    {/* Row 1: Name, Form, Dosage, Frequency, Strength */}
+                    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-6 gap-4">
+                      <div className="sm:col-span-2">
+                        <TextInput
+                          label="Medicine Name"
+                          value={m.name}
+                          onChange={(e) => updateMedicine(i, "name", e.target.value)}
+                          placeholder="Paracetamol"
+                        />
+                      </div>
+                      <div className="space-y-1.5">
+                        <label className="block text-left text-[11px] font-bold text-slate-500 uppercase">Form</label>
+                        <select
+                          value={m.dosageForm || ""}
+                          onChange={(e) => updateMedicine(i, "dosageForm", e.target.value)}
+                          className="w-full rounded-xl border border-slate-200 bg-white p-2.5 text-sm outline-none focus:border-indigo-400 focus:ring-4 focus:ring-indigo-100 transition-all"
+                        >
+                          <option value="">—</option>
+                          <option value="tablet">Tablet</option>
+                          <option value="capsule">Capsule</option>
+                          <option value="syrup">Syrup</option>
+                          <option value="drops">Drops</option>
+                          <option value="inhaler">Inhaler</option>
+                          <option value="injection">Injection</option>
+                          <option value="cream">Cream/Ointment</option>
+                        </select>
+                      </div>
+                      <TextInput
+                        label="Dosage"
+                        value={m.dosage}
+                        onChange={(e) => updateMedicine(i, "dosage", e.target.value)}
+                        placeholder="500mg"
+                      />
+                      <SuggestionCombo
+                        label="Frequency"
+                        labelVariant="compact"
+                        value={m.frequency}
+                        suggestions={FREQUENCY_SUGGESTIONS}
+                        onChange={(e) => updateMedicine(i, "frequency", e.target.value)}
+                        placeholder="Pick or type…"
+                      />
+                      <SuggestionCombo
+                        label="Strength"
+                        labelVariant="compact"
+                        value={m.strength || ""}
+                        suggestions={COMMON_STRENGTH_SUGGESTIONS}
+                        onChange={(e) => updateMedicine(i, "strength", e.target.value)}
+                        placeholder="e.g. 500 mg / 5"
+                      />
                     </div>
-                  </div>
 
-                  <SuggestionCombo
-                    label="Duration"
-                    labelVariant="compact"
-                    value={m.duration}
-                    suggestions={DURATION_SUGGESTIONS}
-                    onChange={(e) => updateMedicine(i, "duration", e.target.value)}
-                    placeholder="Pick or type…"
-                  />
+                    {/* Row 2: Timing & Duration */}
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 border-t border-slate-100 pt-3">
+                      <div>
+                        <TextInput
+                          label="Timing"
+                          value={m.timing}
+                          onChange={(e) => updateMedicine(i, "timing", e.target.value)}
+                          placeholder="morning, night"
+                        />
+                        <div className="mt-2 flex flex-wrap gap-2">
+                          {["morning", "afternoon", "night"].map((chip) => {
+                            const parts = String(m.timing || "")
+                              .split(",")
+                              .map((s) => s.trim())
+                              .filter(Boolean);
+                            const active = parts.includes(chip);
+                            return (
+                              <button
+                                key={chip}
+                                type="button"
+                                className={`rounded-full px-3 py-1 text-[11px] font-bold border transition-all ${
+                                  active
+                                    ? "bg-indigo-600 border-indigo-600 text-white"
+                                    : "bg-white border-slate-200 text-slate-700 hover:border-indigo-300"
+                                }`}
+                                onClick={() => {
+                                  const current = String(m.timing || "")
+                                    .split(",")
+                                    .map((s) => s.trim())
+                                    .filter(Boolean);
+                                  const set = new Set(current);
+                                  if (set.has(chip)) set.delete(chip);
+                                  else set.add(chip);
+                                  updateMedicine(i, "timing", Array.from(set).join(", "));
+                                }}
+                              >
+                                {chip}
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </div>
+                      <div>
+                        <SuggestionCombo
+                          label="Duration"
+                          labelVariant="compact"
+                          value={m.duration}
+                          suggestions={DURATION_SUGGESTIONS}
+                          onChange={(e) => updateMedicine(i, "duration", e.target.value)}
+                          placeholder="Pick or type…"
+                        />
+                      </div>
+                    </div>
 
-                  <div className="flex items-end gap-2">
-                    <div className="flex-1 space-y-1.5">
-                      <label className="block text-left text-[11px] font-bold text-slate-500 uppercase">Food</label>
-                      <select
-                        value={m.withFood || ""}
-                        onChange={(e) => updateMedicine(i, "withFood", e.target.value)}
-                        className="w-full rounded-xl border border-slate-200 bg-white p-2 text-sm outline-none focus:border-indigo-400 focus:ring-4 focus:ring-indigo-100"
-                      >
-                        <option value="">—</option>
-                        <option value="after_food">After food</option>
-                        <option value="before_food">Before food</option>
-                        <option value="with_food">With food</option>
-                        <option value="empty_stomach">Empty stomach</option>
-                      </select>
+                    {/* Row 3: Food, Route, Notes */}
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 border-t border-slate-100 pt-3">
+                      <div className="space-y-1.5">
+                        <label className="block text-left text-[11px] font-bold text-slate-500 uppercase">Food</label>
+                        <select
+                          value={m.withFood || ""}
+                          onChange={(e) => updateMedicine(i, "withFood", e.target.value)}
+                          className="w-full rounded-xl border border-slate-200 bg-white p-2.5 text-sm outline-none focus:border-indigo-400 focus:ring-4 focus:ring-indigo-100 transition-all"
+                        >
+                          <option value="">—</option>
+                          <option value="after_food">After food</option>
+                          <option value="before_food">Before food</option>
+                          <option value="with_food">With food</option>
+                          <option value="empty_stomach">Empty stomach</option>
+                        </select>
+                      </div>
+                      <div className="space-y-1.5">
+                        <label className="block text-left text-[11px] font-bold text-slate-500 uppercase">Route</label>
+                        <select
+                          value={m.route || ""}
+                          onChange={(e) => updateMedicine(i, "route", e.target.value)}
+                          className="w-full rounded-xl border border-slate-200 bg-white p-2.5 text-sm outline-none focus:border-indigo-400 focus:ring-4 focus:ring-indigo-100 transition-all"
+                        >
+                          <option value="">—</option>
+                          <option value="oral">Oral</option>
+                          <option value="topical">Topical</option>
+                          <option value="inhalation">Inhalation</option>
+                          <option value="injection">Injection</option>
+                        </select>
+                      </div>
+                      <TextInput
+                        label="Notes"
+                        value={m.notes}
+                        onChange={(e) => updateMedicine(i, "notes", e.target.value)}
+                        placeholder="e.g. avoid alcohol"
+                      />
                     </div>
-                    <div className="flex-1 space-y-1.5">
-                      <label className="block text-left text-[11px] font-bold text-slate-500 uppercase">Route</label>
-                      <select
-                        value={m.route || ""}
-                        onChange={(e) => updateMedicine(i, "route", e.target.value)}
-                        className="w-full rounded-xl border border-slate-200 bg-white p-2 text-sm outline-none focus:border-indigo-400 focus:ring-4 focus:ring-indigo-100"
-                      >
-                        <option value="">—</option>
-                        <option value="oral">Oral</option>
-                        <option value="topical">Topical</option>
-                        <option value="inhalation">Inhalation</option>
-                        <option value="injection">Injection</option>
-                      </select>
+
+                    {/* Row 4: Total quantity, Refills, PRN */}
+                    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-4 border-t border-slate-100 pt-3">
+                      <TextInput
+                        label="Total quantity"
+                        value={m.totalQuantity || ""}
+                        onChange={(e) => updateMedicine(i, "totalQuantity", e.target.value)}
+                        placeholder="e.g. 30 tablets"
+                      />
+                      <TextInput
+                        label="Refills"
+                        type="number"
+                        value={String(m.refills ?? 0)}
+                        onChange={(e) => updateMedicine(i, "refills", e.target.value)}
+                        placeholder="0"
+                      />
+                      <div className="space-y-1.5">
+                        <label className="block text-left text-[11px] font-bold text-slate-500 uppercase">PRN (As Needed)</label>
+                        <select
+                          value={m.prn ? "yes" : "no"}
+                          onChange={(e) => updateMedicine(i, "prn", e.target.value === "yes")}
+                          className="w-full rounded-xl border border-slate-200 bg-white p-2.5 text-sm outline-none focus:border-indigo-400 focus:ring-4 focus:ring-indigo-100 transition-all"
+                        >
+                          <option value="no">No</option>
+                          <option value="yes">Yes</option>
+                        </select>
+                      </div>
+                      <div className="sm:col-span-2">
+                        <TextInput
+                          label="PRN reason"
+                          value={m.prnReason || ""}
+                          onChange={(e) => updateMedicine(i, "prnReason", e.target.value)}
+                          placeholder="e.g. for pain/fever"
+                        />
+                      </div>
                     </div>
-                    <TextInput
-                      label="Notes"
-                      value={m.notes}
-                      onChange={(e) => updateMedicine(i, "notes", e.target.value)}
-                      placeholder="e.g. avoid alcohol"
-                    />
-                    {medicines.length > 1 ? (
-                      <button
-                        type="button"
-                        onClick={() => removeMedicine(i)}
-                        className="mb-1 p-2 text-hb-danger hover:bg-hb-danger-subtle rounded-xl transition-all"
-                      >
-                        <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                          <path
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            strokeWidth="2"
-                            d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"
-                          />
-                        </svg>
-                      </button>
+
+                    {m.prn ? (
+                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 rounded-xl bg-slate-50 p-4 mt-2">
+                        <TextInput
+                          label="PRN max per day"
+                          type="number"
+                          value={String(m.prnMaxPerDay ?? 0)}
+                          onChange={(e) => updateMedicine(i, "prnMaxPerDay", e.target.value)}
+                          placeholder="e.g. 3"
+                        />
+                        <TextInput
+                          label="PRN min gap (hours)"
+                          type="number"
+                          value={String(m.prnMinGapHours ?? 0)}
+                          onChange={(e) => updateMedicine(i, "prnMinGapHours", e.target.value)}
+                          placeholder="e.g. 6"
+                        />
+                        <TextInput
+                          label="PRN max daily dose"
+                          value={m.prnMaxDailyDose || ""}
+                          onChange={(e) => updateMedicine(i, "prnMaxDailyDose", e.target.value)}
+                          placeholder="e.g. 1500 mg/day"
+                        />
+                      </div>
+                    ) : null}
+
+                    {m.prn && (String(m.frequency || "").trim() || String(m.timing || "").trim()) ? (
+                      <div className="rounded-xl border border-hb-warning-border bg-hb-warning-subtle px-4 py-3 text-xs font-semibold text-hb-warning">
+                        PRN medicine usually shouldn’t have a fixed schedule. Clear Frequency/Timing, or turn off PRN.
+                      </div>
                     ) : null}
                   </div>
-
-                  <TextInput
-                    label="Total quantity"
-                    value={m.totalQuantity || ""}
-                    onChange={(e) => updateMedicine(i, "totalQuantity", e.target.value)}
-                    placeholder="e.g. 30 tablets"
-                  />
-                  <TextInput
-                    label="Refills"
-                    type="number"
-                    value={String(m.refills ?? 0)}
-                    onChange={(e) => updateMedicine(i, "refills", e.target.value)}
-                    placeholder="0"
-                  />
-
-                  <div className="md:col-span-2 flex items-end gap-3">
-                    <div className="flex-1 space-y-1.5">
-                      <label className="block text-left text-[11px] font-bold text-slate-500 uppercase">PRN</label>
-                      <select
-                        value={m.prn ? "yes" : "no"}
-                        onChange={(e) => updateMedicine(i, "prn", e.target.value === "yes")}
-                        className="w-full rounded-xl border border-slate-200 bg-white p-2 text-sm outline-none focus:border-indigo-400 focus:ring-4 focus:ring-indigo-100"
-                      >
-                        <option value="no">No</option>
-                        <option value="yes">Yes (as needed)</option>
-                      </select>
-                    </div>
-                    <TextInput
-                      label="PRN reason"
-                      value={m.prnReason || ""}
-                      onChange={(e) => updateMedicine(i, "prnReason", e.target.value)}
-                      placeholder="for pain/fever"
-                    />
-                  </div>
-
-                  {m.prn ? (
-                    <div className="md:col-span-6 grid grid-cols-1 md:grid-cols-3 gap-3">
-                      <TextInput
-                        label="PRN max per day"
-                        type="number"
-                        value={String(m.prnMaxPerDay ?? 0)}
-                        onChange={(e) => updateMedicine(i, "prnMaxPerDay", e.target.value)}
-                        placeholder="e.g. 3"
-                      />
-                      <TextInput
-                        label="PRN min gap (hours)"
-                        type="number"
-                        value={String(m.prnMinGapHours ?? 0)}
-                        onChange={(e) => updateMedicine(i, "prnMinGapHours", e.target.value)}
-                        placeholder="e.g. 6"
-                      />
-                      <TextInput
-                        label="PRN max daily dose"
-                        value={m.prnMaxDailyDose || ""}
-                        onChange={(e) => updateMedicine(i, "prnMaxDailyDose", e.target.value)}
-                        placeholder="e.g. 1500 mg/day"
-                      />
-                    </div>
-                  ) : null}
-
-                  {m.prn && (String(m.frequency || "").trim() || String(m.timing || "").trim()) ? (
-                    <div className="md:col-span-6 rounded-xl border border-hb-warning-border bg-hb-warning-subtle px-3 py-2 text-xs font-semibold text-hb-warning">
-                      PRN medicine usually shouldn’t have a fixed schedule. Clear Frequency/Timing, or turn off PRN.
-                    </div>
-                  ) : null}
                 </div>
               ))}
             </div>
           </div>
         </form>
 
-        <div className="px-6 py-4 border-t border-slate-100 bg-white flex justify-end gap-3 shrink-0 z-10">
-          <Button type="button" variant="ghost" onClick={requestClose} disabled={loading}>
+        <div className="px-6 py-4 border-t border-slate-100 bg-white flex flex-wrap items-center justify-end gap-3 shrink-0 z-10">
+          <Button fullWidth={false} type="button" variant="ghost" onClick={requestClose} disabled={loading}>
             Cancel
           </Button>
-          <Button type="submit" onClick={handleSubmit} loading={loading} className="px-10">
+          <Button fullWidth={false} type="submit" onClick={handleSubmit} loading={loading} className="px-8 shadow-lg shadow-indigo-100 font-bold">
             Create Record & PDF
           </Button>
         </div>
