@@ -8,12 +8,12 @@ export function Card({ className = "", children, dense = false }) {
 
 export function CardHeader({ title, subtitle, actions, className = "" }) {
   return (
-    <div className={["flex items-start justify-between gap-3 p-5 border-b border-slate-100", className].join(" ").trim()}>
+    <div className={["flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-5 border-b border-slate-100", className].join(" ").trim()}>
       <div className="min-w-0">
-        {title ? <div className="text-[13px] font-extrabold text-slate-900 tracking-tight truncate">{title}</div> : null}
+        {title ? <div className="text-[14px] font-extrabold text-slate-900 tracking-tight truncate sm:overflow-visible">{title}</div> : null}
         {subtitle ? <div className="text-xs text-slate-500 mt-1 leading-relaxed">{subtitle}</div> : null}
       </div>
-      {actions ? <div className="shrink-0 flex items-center gap-2">{actions}</div> : null}
+      {actions ? <div className="shrink-0 flex flex-wrap items-center gap-2 mt-1 sm:mt-0 w-full sm:w-auto">{actions}</div> : null}
     </div>
   );
 }
