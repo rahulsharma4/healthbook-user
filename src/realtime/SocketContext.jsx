@@ -4,9 +4,9 @@ import { io } from "socket.io-client";
 const SocketCtx = createContext(null);
 
 function getSocketUrl() {
-  const raw = String(import.meta?.env?.VITE_API_URL || "").trim();
+  const raw = String(import.meta?.env?.VITE_API_BASE_URL || import.meta?.env?.VITE_API_URL || "").trim();
   if (!raw) return "";
-  // Vite apps usually set VITE_API_URL including /api/v1. Socket server is on the same origin root.
+  // Vite apps usually set VITE_API_BASE_URL including /api/v1. Socket server is on the same origin root.
   return raw.replace(/\/api\/v1\/?$/i, "");
 }
 
