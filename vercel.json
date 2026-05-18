@@ -1,11 +1,14 @@
 {
-  "cleanUrls": true,
   "rewrites": [
-    { "source": "/patient/:path*", "destination": "/index.html" },
-    { "source": "/doctor/:path*", "destination": "/index.html" },
-    { "source": "/join-call/:path*", "destination": "/index.html" },
-    { "source": "/call-ended", "destination": "/index.html" },
-    { "source": "/reset-password", "destination": "/index.html" },
-    { "source": "/session-expired", "destination": "/index.html" }
+    { "source": "/assets/(.*)", "destination": "/assets/$1" },
+    { "source": "/manifest.json", "destination": "/manifest.json" },
+    { "source": "/fev.png", "destination": "/fev.png" },
+    { "source": "/Logo.png", "destination": "/Logo.png" },
+    { "source": "/Logo.webp", "destination": "/Logo.webp" },
+    { "source": "/favicon.svg", "destination": "/favicon.svg" },
+    { "source": "/icons.svg", "destination": "/icons.svg" },
+    { "source": "/sw.js", "destination": "/sw.js" },
+    { "source": "/robots.txt", "destination": "/robots.txt" },
+    { "source": "/(.*)", "destination": "/index.html" }
   ]
 }
