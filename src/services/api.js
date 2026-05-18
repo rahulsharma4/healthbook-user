@@ -1,5 +1,6 @@
 import axios from "axios";
 import { getApiErrorMessage } from "../utils/apiError.js";
+import { redirectSessionExpiredToNextjs } from "../utils/nextjsAuth.js";
 
 const BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
@@ -42,20 +43,35 @@ function isAuthEndpoint(config) {
   );
 }
 
+let sessionExpiryRedirectScheduled = false;
+
+function scheduleSessionExpiryRedirect() {
+  if (sessionExpiryRedirectScheduled) return;
+  sessionExpiryRedirectScheduled = true;
+  redirectSessionExpiredToNextjs();
+}
+
 api.interceptors.response.use(
   (res) => res,
   async (error) => {
     error.userMessage = getApiErrorMessage(error);
     const original = error.config;
+    const status = error?.response?.status;
+
     // Don't attempt refresh for auth endpoints themselves (prevents loops on /auth/refresh).
-    if (error?.response?.status === 401 && original && !original._retry && !isAuthEndpoint(original)) {
-      original._retry = true;
-      try {
-        await dedupedAuthRefresh();
-        return api(original);
-      } catch (e2) {
-        return Promise.reject(e2);
+    if (status === 401 && original && !isAuthEndpoint(original)) {
+      if (!original._retry) {
+        original._retry = true;
+        try {
+          await dedupedAuthRefresh();
+          return api(original);
+        } catch {
+          scheduleSessionExpiryRedirect();
+          return Promise.reject(error);
+        }
       }
+      scheduleSessionExpiryRedirect();
+      return Promise.reject(error);
     }
     return Promise.reject(error);
   },

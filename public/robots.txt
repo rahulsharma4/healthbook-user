@@ -1,7 +1,5 @@
-# HealthBook User Portal — allow public auth pages; discourage indexing of authenticated areas.
+# HealthBook User Portal — sign-in is hosted on the main Next.js site; discourage indexing of authenticated areas.
 User-agent: *
-Allow: /login
-Allow: /register
 Allow: /
 
 Disallow: /patient/

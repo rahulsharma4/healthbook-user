@@ -2,14 +2,512 @@
 @tailwind components;
 @tailwind utilities;
 
-@layer base {
-  html,
-  body,
-  #root {
-    height: 100%;
-  }
+:root {
+  color-scheme: light;
+  --brand-primary: #6366f1; /* Indigo — primary workspace accent */
+  --brand-secondary: #7c3aed; /* Violet */
+  --brand-gradient: linear-gradient(135deg, #7c3aed 0%, #6366f1 55%, #4f46e5 100%);
+  --sidebar-width: 300px;
+  
+  /* Beautiful Professional Gradient Presets */
+  --gradient-primary: linear-gradient(135deg, #7c3aed 0%, #6366f1 55%, #4f46e5 100%);
+  --gradient-success: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  --gradient-warning: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%);
+  --gradient-info: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+  --gradient-slate: linear-gradient(135deg, #64748b 0%, #475569 100%);
+  --gradient-vibrant: linear-gradient(135deg, #a78bfa 0%, #6366f1 45%, #7c3aed 100%);
 
-  body {
-    @apply bg-slate-50 text-slate-900 antialiased;
+  /* Surface + radius tokens (keep Tailwind as source of truth; these are helpers) */
+  --hb-radius-sm: 12px;
+  --hb-radius-md: 16px;
+  --hb-radius-lg: 24px;
+  --hb-shadow-soft: 0 1px 2px rgba(15, 23, 42, 0.06);
+  --hb-shadow-card: 0 10px 30px rgba(15, 23, 42, 0.08);
+
+  /* Theme-ready semantic tokens (light defaults) */
+  --hb-bg: #f4f4fb;            /* soft lavender-gray canvas */
+  --hb-surface: #ffffff;
+  --hb-surface-soft: rgba(248, 250, 252, 0.7);
+  --hb-border: #e2e8f0;        /* slate-200 */
+  --hb-border-soft: #f1f5f9;   /* slate-100 */
+  --hb-text: #0f172a;          /* slate-900 */
+  --hb-text-muted: #475569;    /* slate-600 */
+  --hb-text-subtle: #64748b;   /* slate-500 */
+  --hb-focus-ring: rgba(99, 102, 241, 0.22);
+  --hb-accent: #6366f1;        /* indigo-500 */
+  --hb-accent-strong: #4f46e5; /* indigo-600 */
+}
+
+/* Dark-mode ready tokens (activate later by setting data-theme="dark" on <html> or <body>) */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --hb-bg: #0b1220;            /* deep slate */
+  --hb-surface: rgba(15, 23, 42, 0.85);
+  --hb-surface-soft: rgba(15, 23, 42, 0.55);
+  --hb-border: rgba(148, 163, 184, 0.18);
+  --hb-border-soft: rgba(148, 163, 184, 0.12);
+  --hb-text: #e5e7eb;          /* slate-200-ish */
+  --hb-text-muted: rgba(226, 232, 240, 0.78);
+  --hb-text-subtle: rgba(226, 232, 240, 0.62);
+  --hb-shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --hb-shadow-card: 0 16px 50px rgba(0, 0, 0, 0.45);
+  --hb-focus-ring: rgba(99, 102, 241, 0.22);
+}
+
+body {
+  @apply bg-slate-50 text-slate-900 antialiased font-sans text-[15px] leading-normal;
+  background: var(--hb-bg);
+  color: var(--hb-text);
+  font-feature-settings: "kern" 1, "liga" 1;
+  -webkit-tap-highlight-color: transparent;
+  overflow-x: hidden;
+}
+
+html,
+#root {
+  height: 100%;
+}
+
+/* Global form control accent (checkbox/radio) */
+input[type="checkbox"],
+input[type="radio"] {
+  accent-color: var(--hb-accent);
+}
+
+/* Subtle app canvas — reads like a product shell, not a raw web page */
+/* Dashboard canvas — soft lavender like marketing mock */
+.hb-app-root {
+  background-color: #f4f3fb;
+  background-image: radial-gradient(ellipse 90% 70% at 100% 0%, rgba(167, 139, 250, 0.12), transparent 52%),
+    radial-gradient(ellipse 75% 55% at 0% 100%, rgba(196, 181, 253, 0.09), transparent 48%);
+  min-height: 100dvh;
+}
+
+/* Dashboard stat tiles — matches HealthBook workspace overview cards */
+.hb-stat-tile {
+  @apply rounded-2xl border border-slate-200/90 bg-white px-5 py-4 shadow-sm;
+}
+.hb-stat-tile-label {
+  @apply text-[11px] font-bold uppercase tracking-[0.14em] text-slate-500;
+}
+.hb-stat-tile-value {
+  @apply mt-1 text-3xl font-extrabold tracking-tight text-slate-900 tabular-nums;
+}
+.hb-stat-tile-hint {
+  @apply mt-1 text-xs font-medium text-slate-500;
+}
+
+/* Outer panel wrapper (optional; shell applies rounded shell) */
+.hb-dashboard-surface {
+  @apply rounded-3xl border border-slate-200/90 bg-white shadow-card;
+  box-shadow: 0 4px 24px rgba(99, 102, 241, 0.07), 0 1px 3px rgba(15, 23, 42, 0.04);
+}
+
+/* Premium gradient panel — matches Doctor Stats "Quick Actions" */
+.hb-premium-panel {
+  background-image: linear-gradient(135deg, rgb(109 40 217), rgb(55 48 163), rgb(15 23 42));
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  box-shadow:
+    0 18px 44px -26px rgba(88, 28, 135, 0.45),
+    0 1px 2px rgba(15, 23, 42, 0.10);
+}
+.hb-premium-panel a,
+.hb-premium-panel button {
+  color: inherit;
+}
+.hb-premium-panel-soft {
+  background-color: rgba(255, 255, 255, 0.10);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* Premium panel content helpers (match "Quick Actions" actions + muted text) */
+.hb-premium-muted {
+  color: rgba(226, 232, 240, 0.75); /* slate-200-ish */
+}
+.hb-premium-subtle {
+  color: rgba(226, 232, 240, 0.55);
+}
+.hb-premium-action {
+  display: block;
+  border-radius: 0.5rem;
+  padding: 0.75rem;
+  background: rgba(255, 255, 255, 0.10);
+  transition: background-color 240ms ease, transform 240ms ease;
+}
+.hb-premium-action:hover {
+  background: rgba(255, 255, 255, 0.20);
+}
+.hb-premium-action:active {
+  transform: translateY(0.5px);
+}
+
+.hb-premium-input {
+  width: 100%;
+  height: 2.5rem;
+  border-radius: 0.5rem;
+  padding: 0 0.75rem;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: white;
+  outline: none;
+  transition: background-color 240ms ease, border-color 240ms ease;
+}
+.hb-premium-input::placeholder {
+  color: rgba(255, 255, 255, 0.30);
+}
+.hb-premium-input:hover {
+  background: rgba(255, 255, 255, 0.10);
+}
+.hb-premium-input:focus {
+  border-color: rgba(59, 130, 246, 0.55);
+  background: rgba(255, 255, 255, 0.10);
+}
+
+.hb-premium-btn {
+  width: 100%;
+  height: 2.5rem;
+  border-radius: 0.75rem;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: white;
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition: background-color 240ms ease, border-color 240ms ease;
+}
+.hb-premium-btn:hover {
+  background: rgba(255, 255, 255, 0.20);
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+/* Main workspace scroll area — scroll works, scrollbar hidden (Win/Mac/WebKit) */
+.hb-scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+}
+.hb-scrollbar-hide::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+/* Layout utilities */
+.hb-page {
+  @apply mx-auto w-full max-w-7xl px-4 sm:px-6;
+}
+.hb-section {
+  @apply rounded-3xl border border-slate-200 bg-white shadow-sm;
+}
+.hb-soft {
+  @apply rounded-3xl border border-slate-100 bg-slate-50/70;
+}
+
+/* Spacing rhythm helpers (8px grid) */
+.hb-stack-section {
+  @apply space-y-6;
+}
+.hb-card-gap {
+  @apply gap-4;
+}
+
+@keyframes hb-route-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
   }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.hb-route-enter {
+  animation: hb-route-enter 0.18s ease-out both;
+}
+
+/* In-dashboard page swap — avoids full-app remount; keep subtle */
+@keyframes hb-shell-page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.hb-shell-page-enter {
+  animation: hb-shell-page-enter 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes hb-sheet-up {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+.hb-bottom-sheet-panel {
+  animation: hb-sheet-up 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hb-route-enter,
+  .hb-shell-page-enter,
+  .hb-bottom-sheet-panel,
+  .animate-hb-drawer,
+  .animate-hb-drawer-exit {
+    animation: none;
+  }
+}
+.hb-divider {
+  @apply h-px w-full bg-slate-100;
+}
+
+@keyframes fade-in {
+  0% { opacity: 0; transform: translateY(6px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes gentle-bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+@keyframes gradient-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes slide-up {
+  0% { opacity: 0; transform: translateY(12px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes hb-slide-in-from-left {
+  0% {
+    opacity: 0.96;
+    transform: translateX(-20px);
+  }
+  72% {
+    opacity: 1;
+    transform: translateX(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-hb-drawer {
+  animation: hb-slide-in-from-left 0.44s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes hb-slide-out-to-left {
+  0% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  100% {
+    opacity: 0.98;
+    transform: translateX(-18px);
+  }
+}
+
+.animate-hb-drawer-exit {
+  animation: hb-slide-out-to-left 0.26s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Active sidebar highlight pill — same gradient family as `.btn-premium` */
+.hb-sidebar-pill {
+  position: absolute;
+  z-index: 0;
+  border-radius: 0.75rem;
+  background-image: linear-gradient(to right, rgb(124 58 237), rgb(79 70 229), rgb(67 56 202));
+  border: 1px solid rgb(255 255 255 / 0.22);
+  box-shadow:
+    0 1px 2px rgb(15 23 42 / 0.12),
+    inset 0 1px 0 rgb(255 255 255 / 0.18);
+  pointer-events: none;
+  /* Same rhythm as `.hb-sidebar-aside` width transition — no late “jump” */
+  transition:
+    top 520ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    left 520ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    width 520ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    height 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 180ms ease;
+}
+
+.hb-sidebar-pill--instant {
+  transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hb-sidebar-pill {
+    transition: opacity 180ms ease;
+  }
+}
+
+/* Desktop sidebar width: smooth + slight overshoot (bounce feel) */
+.hb-sidebar-aside {
+  transition: width 520ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hb-sidebar-aside {
+    transition: none;
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-slide-up {
+  animation: slide-up 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-gentle-bounce {
+  animation: gentle-bounce 0.4s ease-out;
+}
+
+.animate-gradient {
+  background-size: 200% 200%;
+  animation: gradient-shift 3s ease infinite;
+}
+
+.sidebar-scroll::-webkit-scrollbar {
+  display: none;
+}
+.sidebar-scroll {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.premium-card {
+  @apply overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-card ring-1 ring-violet-950/[0.04] transition-shadow duration-200;
+}
+
+.premium-card:hover {
+  @apply border-slate-200/95 shadow-md ring-violet-950/[0.06];
+}
+
+/* Primary CTA — violet / indigo workspace gradient */
+.btn-premium {
+  @apply bg-gradient-to-r from-violet-600 via-indigo-600 to-indigo-700 text-white font-semibold shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-[transform,box-shadow] duration-200;
+}
+
+/* Button variants */
+.btn-ghost {
+  @apply bg-transparent text-slate-700 hover:bg-slate-100 focus:ring-slate-100 disabled:opacity-60;
+}
+.btn-link {
+  @apply bg-transparent text-indigo-700 hover:text-indigo-800 hover:bg-indigo-50 focus:ring-indigo-100 disabled:opacity-60;
+}
+
+.btn-premium-alt {
+  @apply bg-slate-800 text-white font-semibold shadow-sm hover:bg-slate-900 hover:shadow-md transition-all duration-200;
+}
+
+.btn-gradient-success {
+  @apply bg-gradient-to-r from-emerald-500 via-green-500 to-teal-500 text-white font-semibold shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-200;
+}
+
+.btn-gradient-warning {
+  @apply bg-gradient-to-r from-amber-500 via-orange-500 to-red-500 text-white font-semibold shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-200;
+}
+
+.btn-gradient-info {
+  @apply bg-gradient-to-r from-blue-500 via-indigo-500 to-purple-500 text-white font-semibold shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-200;
+}
+
+/* Gradient Text */
+.text-gradient-primary {
+  @apply bg-gradient-to-r from-violet-600 via-indigo-600 to-indigo-800 bg-clip-text text-transparent;
+}
+
+.text-gradient-success {
+  @apply bg-gradient-to-r from-emerald-600 via-green-600 to-teal-600 bg-clip-text text-transparent;
+}
+
+.text-gradient-warning {
+  @apply bg-gradient-to-r from-amber-600 via-orange-600 to-red-600 bg-clip-text text-transparent;
+}
+
+/* Gradient Backgrounds */
+.bg-gradient-primary {
+  @apply bg-gradient-to-r from-violet-600 via-indigo-600 to-indigo-700;
+}
+
+.bg-gradient-success {
+  @apply bg-gradient-to-r from-emerald-500 via-green-500 to-teal-500;
+}
+
+.bg-gradient-warning {
+  @apply bg-gradient-to-r from-amber-500 via-orange-500 to-red-500;
+}
+
+.bg-gradient-info {
+  @apply bg-gradient-to-r from-blue-500 via-indigo-500 to-purple-500;
+}
+
+.bg-gradient-ocean {
+  @apply bg-gradient-to-r from-violet-500 via-indigo-600 to-indigo-800;
+}
+
+.bg-gradient-sunset {
+  @apply bg-gradient-to-r from-orange-500 via-rose-500 to-pink-500;
+}
+
+button, a {
+  @apply transition-all duration-300;
+}
+
+input:focus, textarea:focus, select:focus {
+  @apply ring-8 ring-violet-100 border-violet-400 outline-none;
+  box-shadow: 0 0 0 8px var(--hb-focus-ring);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-in,
+  .animate-slide-up,
+  .animate-gentle-bounce,
+  .animate-gradient,
+  .hb-skeleton::after {
+    animation: none !important;
+  }
+  button, a {
+    transition: none !important;
+  }
+}
+
+/* Ensure time inputs are clear */
+input[type="time"] {
+    @apply text-slate-900 font-semibold text-sm;
+}
+
+.text-visible {
+    @apply text-slate-900 font-extrabold;
+}
+
+/* Skeleton */
+.hb-skeleton {
+  @apply relative overflow-hidden rounded-xl bg-slate-100;
+}
+.hb-skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.65), transparent);
+  animation: hb-shimmer 1.2s ease-in-out infinite;
+}
+@keyframes hb-shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
 }

@@ -45,5 +45,49 @@ export async function uploadReportFile(file, onProgress) {
       }
     },
   });
-  return data.attachment;
+  return { attachment: data.attachment, uploadedReportId: data.uploadedReportId ?? null };
+}
+
+export async function updateMyUpload(id, { title, reportType, tags, reportDate, note } = {}) {
+  const { data } = await api.patch(`/upload/mine/${encodeURIComponent(String(id))}`, {
+    ...(title != null ? { title } : {}),
+    ...(reportType != null ? { reportType } : {}),
+    ...(Array.isArray(tags) ? { tags } : {}),
+    ...(reportDate !== undefined ? { reportDate } : {}),
+    ...(note != null ? { note } : {}),
+  });
+  return data.item;
+}
+
+/**
+ * GET /upload/mine — list uploads for current account (persisted across refresh).
+ */
+export async function fetchMyUploads({ page = 1, limit = 20, q, tag, reportType, from, to } = {}) {
+  const { data } = await api.get("/upload/mine", { params: { page, limit, q, tag, reportType, from, to } });
+  return data;
+}
+
+export async function deleteMyUpload(id) {
+  const { data } = await api.delete(`/upload/mine/${encodeURIComponent(String(id))}`);
+  return data;
+}
+
+export async function createUploadShareLink({ reportIds, ttlMinutes = 60, packName } = {}) {
+  const { data } = await api.post("/upload/share", { reportIds, ttlMinutes, ...(packName ? { packName } : {}) });
+  return { token: data.token, expiresAt: data.expiresAt };
+}
+
+export async function fetchUploadShareLink(token) {
+  const { data } = await api.get(`/upload/share/${encodeURIComponent(String(token))}`);
+  return data;
+}
+
+export async function listMyUploadSharePacks({ limit = 50 } = {}) {
+  const { data } = await api.get("/upload/share/mine", { params: { limit } });
+  return data.items ?? [];
+}
+
+export async function revokeMyUploadSharePack(id) {
+  const { data } = await api.patch(`/upload/share/${encodeURIComponent(String(id))}/revoke`);
+  return data.item;
 }

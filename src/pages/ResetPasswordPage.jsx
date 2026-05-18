@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Link, useSearchParams } from "react-router-dom";
+import { useSearchParams } from "react-router-dom";
 import { AuthCard } from "../components/AuthCard.jsx";
 import { TextInput } from "../components/TextInput.jsx";
 import { Button } from "../components/Button.jsx";
@@ -7,8 +7,10 @@ import { Alert } from "../components/Alert.jsx";
 import { api } from "../services/api.js";
 import { getApiErrorMessage } from "../utils/apiError.js";
 import { validateEmail, validatePassword } from "../utils/validation.js";
+import { getNextjsLoginUrl } from "../utils/nextjsAuth.js";
 
 export default function ResetPasswordPage() {
+  const signInHref = getNextjsLoginUrl();
   const [params] = useSearchParams();
   const tokenFromUrl = params.get("token") || "";
   const emailFromUrl = params.get("email") || "";
@@ -46,7 +48,7 @@ export default function ResetPasswordPage() {
         token: form.token,
         newPassword: form.newPassword,
       });
-      setOk("Password reset successful. You can login now.");
+      setOk("Password updated successfully. You can sign in with your new password.");
       setForm((s) => ({ ...s, newPassword: "" }));
     } catch (err) {
       setError(getApiErrorMessage(err, "Reset failed"));
@@ -58,18 +60,18 @@ export default function ResetPasswordPage() {
   return (
     <AuthCard
       title="Reset password"
-      subtitle="Set a new password for your account."
+      subtitle="Paste the token from your email, then choose a new password."
       footer={
         <p className="text-center text-sm text-slate-600">
-          <Link className="font-semibold text-indigo-600 hover:text-indigo-700" to="/login">
-            Back to login
-          </Link>
+          <a className="font-semibold text-indigo-600 hover:text-indigo-700" href={signInHref}>
+            Back to sign in
+          </a>
         </p>
       }
     >
       <form className="space-y-4" onSubmit={onSubmit}>
         <TextInput
-          label="Email"
+          label="Email address"
           name="email"
           type="email"
           value={form.email}
@@ -84,9 +86,10 @@ export default function ResetPasswordPage() {
           name="token"
           value={form.token}
           onChange={onChange}
-          placeholder="Paste token from email link"
+          placeholder="Paste the token from the email"
           error={touched.token ? errors.token : ""}
           disabled={loading}
+          helperText="This token is time-limited for your security."
         />
         <TextInput
           label="New password"
@@ -98,6 +101,7 @@ export default function ResetPasswordPage() {
           placeholder="••••••••"
           error={touched.newPassword ? errors.newPassword : ""}
           disabled={loading}
+          helperText="Use a strong password (mix of letters, numbers, and symbols)."
         />
 
         {ok ? (

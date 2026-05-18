@@ -4,14 +4,18 @@ export function AuthCard({ title, subtitle, children, footer, contentMaxClass = 
       <div className={["mx-auto w-full", contentMaxClass].join(" ")}>
         <div className="mb-6 text-center">
           <div className="mx-auto mb-3 flex justify-center">
-            <img
-              src="/Logo.png"
-              alt="HealthBook"
-              width={160}
-              height={48}
-              className="h-12 w-auto max-w-[200px] object-contain"
-              decoding="async"
-            />
+            <picture>
+              <source type="image/webp" srcSet="/Logo.webp" />
+              <img
+                src="/Logo.png"
+                alt="HealthBook"
+                width={160}
+                height={48}
+                className="h-12 w-auto max-w-[200px] object-contain"
+                loading="lazy"
+                decoding="async"
+              />
+            </picture>
           </div>
           <h1 className="text-2xl font-bold tracking-tight text-slate-900">{title}</h1>
           {subtitle ? <p className="mt-1 text-sm text-slate-600">{subtitle}</p> : null}

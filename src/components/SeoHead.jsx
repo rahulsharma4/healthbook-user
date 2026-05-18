@@ -7,7 +7,7 @@ const DEFAULT_DESC =
   "HealthBook — secure electronic health records for patients and doctors: appointments, prescriptions, access control, and audit-ready workflows.";
 
 function metaForPath(pathname) {
-  if (pathname.startsWith("/patient/dashboard")) {
+  if (pathname.startsWith("/patient")) {
     return {
       title: "Patient dashboard",
       description:
@@ -15,7 +15,7 @@ function metaForPath(pathname) {
       robots: "noindex, nofollow",
     };
   }
-  if (pathname.startsWith("/doctor/dashboard")) {
+  if (pathname.startsWith("/doctor")) {
     return {
       title: "Doctor dashboard",
       description:
@@ -23,18 +23,11 @@ function metaForPath(pathname) {
       robots: "noindex, nofollow",
     };
   }
-  if (pathname === "/login") {
+  if (pathname === "/mfa") {
     return {
-      title: "Sign in",
-      description: "Sign in to HealthBook to access your patient or doctor account securely.",
-      robots: "index, follow",
-    };
-  }
-  if (pathname === "/register") {
-    return {
-      title: "Create account",
-      description: "Register as a patient or doctor on HealthBook to manage health records and care online.",
-      robots: "index, follow",
+      title: "Verification",
+      description: "Complete two-factor sign-in for your HealthBook account.",
+      robots: "noindex, nofollow",
     };
   }
   if (pathname === "/dashboard") {

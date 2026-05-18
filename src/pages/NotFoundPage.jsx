@@ -1,20 +1,38 @@
-import { Link } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
+import { getNextjsLoginUrl } from "../utils/nextjsAuth.js";
+import { PageContainer } from "../components/PageContainer.jsx";
+import { SectionHeader } from "../components/SectionHeader.jsx";
+import { Card, CardBody } from "../components/Card.jsx";
+import { Button } from "../components/Button.jsx";
 
 export default function NotFoundPage() {
+  const signInHref = getNextjsLoginUrl();
+  const navigate = useNavigate();
   return (
-    <div className="grid min-h-screen place-items-center bg-slate-50 px-4">
-      <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 text-center shadow-sm">
-        <h1 className="text-2xl font-bold text-slate-900">Page not found</h1>
-        <p className="mt-2 text-sm text-slate-600">The page you are looking for does not exist.</p>
-        <div className="mt-6">
-          <Link
-            className="inline-flex rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700"
-            to="/"
-          >
-            Go home
-          </Link>
-        </div>
-      </div>
+    <div className="hb-app-root px-4 py-10 sm:px-6">
+      <PageContainer size="md" className="space-y-4">
+        <Card className="rounded-3xl">
+          <CardBody>
+            <SectionHeader
+              eyebrow="Error"
+              title="Page not found"
+              subtitle="That address is not valid, or you followed an outdated link."
+            />
+
+            <div className="mt-6 flex flex-col gap-2 sm:flex-row sm:justify-end">
+              <Button variant="secondary" fullWidth={false} onClick={() => navigate("/dashboard")}>
+                Go to dashboard
+              </Button>
+              <a
+                className="inline-flex items-center justify-center rounded-xl border border-slate-200 bg-white px-4 h-10 text-sm font-semibold text-slate-900 hover:bg-slate-50"
+                href={signInHref}
+              >
+                Sign in
+              </a>
+            </div>
+          </CardBody>
+        </Card>
+      </PageContainer>
     </div>
   );
 }
