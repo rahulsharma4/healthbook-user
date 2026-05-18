@@ -3,7 +3,6 @@ import { Routes, Route, Navigate, useNavigate } from "react-router-dom";
 
 import { useAuth } from "../context/useAuth.js";
 
-import { HomeSection } from "./sections/HomeSection.jsx";
 import { StatsSection } from "./sections/StatsSection.jsx";
 import { AnalyticsSection } from "./sections/AnalyticsSection.jsx";
 import { ProfileSection } from "./sections/ProfileSection.jsx";
@@ -28,8 +27,8 @@ export default function DoctorDashboard() {
 
   return (
     <Routes>
-      <Route index element={<Navigate to="home" replace />} />
-      <Route path="home" element={<HomeSection />} />
+      <Route index element={<Navigate to="stats" replace />} />
+      <Route path="home" element={<Navigate to="stats" replace />} />
       <Route path="stats" element={<StatsSection />} />
       <Route path="analytics" element={<AnalyticsSection />} />
       <Route path="profile" element={<ProfileSection />} />
