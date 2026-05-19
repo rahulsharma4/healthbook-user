@@ -452,20 +452,26 @@ export function AppShell({ children }) {
   const sidebarWidth = isCollapsed ? "w-[92px]" : "w-[264px]";
 
   const headerInner = (
-    <div className="flex w-full flex-col gap-4 lg:flex-row lg:items-center lg:justify-between lg:gap-6">
-      <div className="flex min-w-0 flex-1 items-center gap-3 sm:gap-4">
+    <div className="flex w-full items-center justify-between gap-3 lg:gap-6">
+      {/* Left side: Hamburger (on mobile) & Title */}
+      <div className="flex min-w-0 flex-1 items-center gap-2.5 sm:gap-4">
         <button
           type="button"
           onClick={() => setIsMobileSidebarOpen(true)}
-          className="flex h-11 min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white shadow-sm hover:bg-slate-50 active:bg-slate-100 lg:hidden"
+          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white shadow-sm hover:bg-slate-50 active:bg-slate-100 lg:hidden"
           aria-label={t("appShellOpenNavigation")}
         >
           <Menu className="h-5 w-5 text-slate-700" />
         </button>
-        <WorkspaceMark />
+
+        {/* Workspace Logo Mark: hidden on mobile, shown on desktop */}
+        <WorkspaceMark className="hidden sm:flex" />
+
         <div className="min-w-0">
-          <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-slate-500">{t("appShellWorkspace")}</p>
-          <h1 className="truncate text-base font-bold tracking-tight text-slate-900 sm:text-[17px]">
+          <p className="hidden text-[10px] font-semibold uppercase tracking-[0.2em] text-slate-500 sm:block">
+            {t("appShellWorkspace")}
+          </p>
+          <h1 className="truncate text-sm font-bold tracking-tight text-slate-900 sm:text-base lg:text-[17px]">
             <span className="text-slate-900">HealthBook</span>
             <span className="font-semibold text-slate-400"> · </span>
             <span className="font-semibold text-slate-800">{pageTitle}</span>
@@ -473,81 +479,91 @@ export function AppShell({ children }) {
         </div>
       </div>
 
-      <div className="flex min-w-0 flex-col gap-3 sm:flex-row sm:items-center sm:justify-end sm:gap-3 lg:flex-1 lg:justify-end lg:gap-4">
+      {/* Right side: Search, Language switcher, Notifications, Profile */}
+      <div className="flex shrink-0 items-center gap-2 sm:gap-3 lg:flex-1 lg:justify-end lg:gap-4">
+        {/* Search input: full search on tablet/desktop, compact icon on mobile */}
         <Link
           to={searchPath}
-          className="flex min-h-10 w-full min-w-0 flex-1 items-center gap-2.5 rounded-full border border-slate-200/90 bg-slate-50/90 px-4 py-2.5 text-sm text-slate-500 shadow-inner shadow-slate-900/[0.03] transition-colors hover:border-slate-300 hover:bg-white hover:text-slate-700"
+          className="hidden min-h-10 w-full min-w-0 flex-1 items-center gap-2.5 rounded-full border border-slate-200/90 bg-slate-50/90 px-4 py-2.5 text-sm text-slate-500 shadow-inner shadow-slate-900/[0.03] transition-colors hover:border-slate-300 hover:bg-white hover:text-slate-700 sm:flex lg:max-w-xs xl:max-w-sm"
         >
           <Search className="h-4 w-4 shrink-0 text-slate-400" aria-hidden />
           <span className="truncate">{searchPlaceholder}</span>
         </Link>
 
-        <div className="flex shrink-0 items-center justify-end gap-2 sm:gap-3">
-          <div className="flex items-center rounded-full border border-slate-200/90 bg-white p-0.5 shadow-sm">
-            <button
-              type="button"
-              onClick={() => changeLanguage("en")}
-              className={`rounded-full px-3 py-1.5 text-[11px] font-semibold transition-colors sm:text-xs ${lang === "en" ? "bg-violet-100 font-semibold text-violet-900" : "text-slate-600 hover:bg-slate-50 hover:text-violet-800"}`}
-            >
-              EN
-            </button>
-            <button
-              type="button"
-              onClick={() => changeLanguage("hi")}
-              className={`rounded-full px-3 py-1.5 text-[11px] font-semibold transition-colors sm:text-xs ${lang === "hi" ? "bg-violet-100 font-semibold text-violet-900" : "text-slate-600 hover:bg-slate-50 hover:text-violet-800"}`}
-            >
-              हिन्दी
-            </button>
-          </div>
+        {/* Compact search icon button for mobile only */}
+        <Link
+          to={searchPath}
+          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-500 shadow-sm hover:bg-slate-50 active:bg-slate-100 sm:hidden"
+          title={searchPlaceholder}
+        >
+          <Search className="h-4 w-4" />
+        </Link>
 
-          <NotificationCenter />
+        {/* Language switcher: desktop only. Mobile is inside the drawer sidebar */}
+        <div className="hidden items-center rounded-full border border-slate-200/90 bg-white p-0.5 shadow-sm lg:flex">
+          <button
+            type="button"
+            onClick={() => changeLanguage("en")}
+            className={`rounded-full px-3 py-1.5 text-[11px] font-semibold transition-colors sm:text-xs ${lang === "en" ? "bg-violet-100 font-semibold text-violet-900" : "text-slate-600 hover:bg-slate-50 hover:text-violet-800"}`}
+          >
+            EN
+          </button>
+          <button
+            type="button"
+            onClick={() => changeLanguage("hi")}
+            className={`rounded-full px-3 py-1.5 text-[11px] font-semibold transition-colors sm:text-xs ${lang === "hi" ? "bg-violet-100 font-semibold text-violet-900" : "text-slate-600 hover:bg-slate-50 hover:text-violet-800"}`}
+          >
+            हिन्दी
+          </button>
+        </div>
 
-          <div className="relative" ref={profileRef}>
-            <button
-              type="button"
-              onClick={() => setIsProfileOpen(!isProfileOpen)}
-              className="flex min-h-[44px] items-center gap-2 rounded-xl px-1 py-1 transition-colors hover:bg-violet-50/80 sm:gap-2.5 sm:px-2"
-            >
-              <div className="hidden text-right sm:block">
-                <div className="max-w-[130px] truncate text-sm font-semibold text-slate-900">{user?.name}</div>
-                <div className="text-xs font-medium capitalize text-slate-500">{t(roleLabel(user?.role))}</div>
+        <NotificationCenter />
+
+        <div className="relative" ref={profileRef}>
+          <button
+            type="button"
+            onClick={() => setIsProfileOpen(!isProfileOpen)}
+            className="flex min-h-[40px] items-center gap-2 rounded-xl px-1 py-1 transition-colors hover:bg-violet-50/80 sm:gap-2.5 sm:px-2"
+          >
+            <div className="hidden text-right sm:block">
+              <div className="max-w-[130px] truncate text-sm font-semibold text-slate-900">{user?.name}</div>
+              <div className="text-xs font-medium capitalize text-slate-500">{t(roleLabel(user?.role))}</div>
+            </div>
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-violet-600 via-indigo-600 to-indigo-700 text-xs font-semibold text-white shadow-md shadow-indigo-500/20 ring-2 ring-white">
+              {user?.name?.[0]?.toUpperCase()}
+            </div>
+          </button>
+
+          {isProfileOpen ? (
+            <div className="absolute right-0 z-[1000] mt-2 w-60 max-w-[calc(100vw-2rem)] rounded-2xl border border-slate-200/90 bg-white px-1 py-2 shadow-card animate-fade-in sm:w-64">
+              <div className="mb-2 border-b border-slate-100 px-3 py-2">
+                <div className="text-xs font-medium text-slate-500">{t("signedInAs")}</div>
+                <div className="truncate text-sm font-semibold text-slate-900">{user?.name}</div>
               </div>
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-violet-600 via-indigo-600 to-indigo-700 text-sm font-semibold text-white shadow-md shadow-indigo-500/20 ring-2 ring-white">
-                {user?.name?.[0]?.toUpperCase()}
-              </div>
-            </button>
 
-            {isProfileOpen ? (
-              <div className="absolute right-0 z-[1000] mt-2 w-60 max-w-[calc(100vw-2rem)] rounded-2xl border border-slate-200/90 bg-white px-1 py-2 shadow-card animate-fade-in sm:w-64">
-                <div className="mb-2 border-b border-slate-100 px-3 py-2">
-                  <div className="text-xs font-medium text-slate-500">{t("signedInAs")}</div>
-                  <div className="truncate text-sm font-semibold text-slate-900">{user?.name}</div>
-                </div>
+              <Link
+                to={`/${role}/profile`}
+                className="flex items-center gap-3 rounded-md px-3 py-2 text-sm text-slate-700 transition-colors hover:bg-violet-50 hover:text-violet-900"
+              >
+                <UserCircle className="h-4 w-4" /> {t("profile")}
+              </Link>
+              <Link
+                to={`/${role}/access`}
+                className="flex items-center gap-3 rounded-md px-3 py-2 text-sm text-slate-700 transition-colors hover:bg-violet-50 hover:text-violet-900"
+              >
+                <Shield className="h-4 w-4" /> {t("appShellSecurity")}
+              </Link>
 
-                <Link
-                  to={`/${role}/profile`}
-                  className="flex items-center gap-3 rounded-md px-3 py-2 text-sm text-slate-700 transition-colors hover:bg-violet-50 hover:text-violet-900"
-                >
-                  <UserCircle className="h-4 w-4" /> {t("profile")}
-                </Link>
-                <Link
-                  to={`/${role}/access`}
-                  className="flex items-center gap-3 rounded-md px-3 py-2 text-sm text-slate-700 transition-colors hover:bg-violet-50 hover:text-violet-900"
-                >
-                  <Shield className="h-4 w-4" /> {t("appShellSecurity")}
-                </Link>
+              <div className="my-2 h-px bg-slate-100" />
 
-                <div className="my-2 h-px bg-slate-100" />
-
-                <button
-                  onClick={onLogout}
-                  className="flex w-full items-center gap-3 rounded-md px-3 py-2 text-sm text-hb-danger transition-colors hover:bg-hb-danger-subtle"
-                >
-                  <LogOut className="h-4 w-4" /> {t("logout")}
-                </button>
-              </div>
-            ) : null}
-          </div>
+              <button
+                onClick={onLogout}
+                className="flex w-full items-center gap-3 rounded-md px-3 py-2 text-sm text-hb-danger transition-colors hover:bg-hb-danger-subtle"
+              >
+                <LogOut className="h-4 w-4" /> {t("logout")}
+              </button>
+            </div>
+          ) : null}
         </div>
       </div>
     </div>
@@ -612,7 +628,28 @@ export function AppShell({ children }) {
                 }, 260);
               }}
             />
-            <div className="mt-auto shrink-0 border-t border-slate-100 p-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
+            <div className="mt-auto shrink-0 border-t border-slate-100 p-4 space-y-3 pb-[max(1rem,env(safe-area-inset-bottom))]">
+              {/* Language Switcher inside Mobile Sidebar Drawer */}
+              <div className="flex items-center justify-between gap-3 px-1">
+                <span className="text-xs font-bold text-slate-500">Language / भाषा</span>
+                <div className="flex items-center rounded-full border border-slate-200/90 bg-slate-50 p-0.5 shadow-sm">
+                  <button
+                    type="button"
+                    onClick={() => changeLanguage("en")}
+                    className={`rounded-full px-3 py-1.5 text-xs font-bold transition-colors ${lang === "en" ? "bg-violet-100 font-bold text-violet-950" : "text-slate-600 hover:bg-slate-50 hover:text-violet-850"}`}
+                  >
+                    EN
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => changeLanguage("hi")}
+                    className={`rounded-full px-3 py-1.5 text-xs font-bold transition-colors ${lang === "hi" ? "bg-violet-100 font-bold text-violet-950" : "text-slate-600 hover:bg-slate-50 hover:text-violet-850"}`}
+                  >
+                    हिन्दी
+                  </button>
+                </div>
+              </div>
+
               <button
                 type="button"
                 onClick={onLogout}
