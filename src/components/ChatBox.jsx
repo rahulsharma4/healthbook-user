@@ -306,7 +306,7 @@ export function ChatBox({ conversationId, otherUser, currentUserId }) {
     if (!window.confirm(`Start a video call with ${otherUser.name}?`)) return;
     setSending(true);
     try {
-      const link = `https://meet.jit.si/HealthBook-${Date.now()}`;
+      const link = `https://meet.jit.si/HealthBook-${Date.now()}#config.disableDeepLinking=true`;
       const msg = await (async () => {
         if (socket && connected && !isVirtual) {
           return await new Promise((resolve, reject) => {

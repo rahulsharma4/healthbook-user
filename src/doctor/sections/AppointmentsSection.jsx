@@ -309,7 +309,7 @@ export function AppointmentsSection({ onMessage }) {
       appt,
       status,
       reason: "",
-      meetingLink: status === "confirmed" ? (appt.meetingLink || `https://meet.jit.si/HealthBook-${appt.id}`) : ""
+      meetingLink: status === "confirmed" ? (appt.meetingLink || `https://meet.jit.si/HealthBook-${appt.id}#config.disableDeepLinking=true`) : ""
     });
   };
 
