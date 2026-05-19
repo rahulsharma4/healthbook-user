@@ -208,7 +208,7 @@ export function ChatBox({ conversationId, otherUser, currentUserId }) {
       }
       setMessages((prev) => {
         const items = Array.isArray(prev) ? prev : [];
-        if (items.some((m) => String(m?.id) === String(msg?.id))) return items;
+        if (items.some((m) => String(m?.id || m?._id) === String(msg?.id || msg?._id))) return items;
         // Play sound for incoming (not mine)
         if (String(msg?.sender) !== String(currentUserId)) {
           audioRef.current?.play().catch(() => {});
@@ -278,7 +278,11 @@ export function ChatBox({ conversationId, otherUser, currentUserId }) {
         return await sendMessage({ receiverId: otherUser.id, text, messageType: "text" });
       })();
 
-      setMessages((prev) => [...(Array.isArray(prev) ? prev : []), msg]);
+      setMessages((prev) => {
+        const items = Array.isArray(prev) ? prev : [];
+        if (items.some((m) => String(m?.id || m?._id) === String(msg?.id || msg?._id))) return items;
+        return [...items, msg];
+      });
       setInput("");
       setTimeout(() => scrollToBottom(), 50);
       if (!isVirtual) {
@@ -315,7 +319,11 @@ export function ChatBox({ conversationId, otherUser, currentUserId }) {
         const { sendMessage } = await import("../services/messagingApi.js");
         return await sendMessage({ receiverId: otherUser.id, text: link, messageType: "meeting_link" });
       })();
-      setMessages((prev) => [...prev, msg]);
+      setMessages((prev) => {
+        const items = Array.isArray(prev) ? prev : [];
+        if (items.some((m) => String(m?.id || m?._id) === String(msg?.id || msg?._id))) return items;
+        return [...items, msg];
+      });
       setTimeout(() => scrollToBottom(), 50);
       window.open(link, '_blank');
     } catch (e) {
@@ -355,7 +363,11 @@ export function ChatBox({ conversationId, otherUser, currentUserId }) {
         const { sendMessage } = await import("../services/messagingApi.js");
         return await sendMessage(payload);
       })();
-      setMessages((prev) => [...prev, msg]);
+      setMessages((prev) => {
+        const items = Array.isArray(prev) ? prev : [];
+        if (items.some((m) => String(m?.id || m?._id) === String(msg?.id || msg?._id))) return items;
+        return [...items, msg];
+      });
       setTimeout(() => scrollToBottom(), 50);
     } catch (e) {
       const status = e?.response?.status;
@@ -541,8 +553,9 @@ export function ChatBox({ conversationId, otherUser, currentUserId }) {
             fullWidth={false}
             size="md"
             loading={sending}
+            loadingText=""
             disabled={!input.trim() || sending || uploading}
-            className="px-5"
+            className="px-5 shrink-0"
           >
             Send
           </Button>

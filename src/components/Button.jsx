@@ -6,6 +6,7 @@ export function Button({
   onClick,
   disabled,
   loading,
+  loadingText,
   variant = "primary",
   size = "md",
   fullWidth = true,
@@ -47,7 +48,9 @@ export function Button({
       {loading ? (
         <span className="inline-flex items-center gap-2">
           <span className="inline-block h-4 w-4 animate-spin rounded-full border-2 border-white/30 border-t-white" />
-          <span>Please wait...</span>
+          {loadingText !== null && loadingText !== "" ? (
+            <span>{loadingText || "Please wait..."}</span>
+          ) : null}
         </span>
       ) : (
         <span className="inline-flex items-center gap-2">

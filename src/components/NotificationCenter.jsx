@@ -206,7 +206,7 @@ export function NotificationCenter() {
       </button>
 
       {isOpen && (
-        <div className="absolute right-0 mt-3 w-[340px] sm:w-[420px] max-w-[calc(100vw-2rem)] overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-2xl z-[200] transition-all animate-fade-in">
+        <div className="fixed inset-x-4 top-[80px] z-[200] overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-2xl transition-all animate-fade-in sm:absolute sm:inset-x-auto sm:right-0 sm:top-full sm:mt-3 sm:w-[420px] sm:max-w-[calc(100vw-2rem)]">
           <div className="flex items-center justify-between border-b border-slate-100 bg-slate-50/60 px-6 py-4">
             <div className="flex items-center gap-2">
               <Bell className="h-4 w-4 text-indigo-600 stroke-[2.5]" />
@@ -334,7 +334,7 @@ export function NotificationCenter() {
                       );
                     })()}
                   </div>
-                  <div className="flex flex-col gap-1 shrink-0 opacity-0 group-hover:opacity-100 transition-opacity">
+                  <div className="flex flex-col gap-1 shrink-0 max-lg:opacity-100 lg:opacity-0 lg:group-hover:opacity-100 transition-opacity">
                     {!n.isRead && (
                       <button
                         type="button"
